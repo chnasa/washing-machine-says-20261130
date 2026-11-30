@@ -9,6 +9,8 @@ const ENTRY =
 
 // The grader mounts its output dir at /output and names it in
 // MAKEFUN_OUTPUT_DIR (the harness's own pattern); default to /output outside it.
+// mkdirSync recursive: the grader may hand us a fresh nested dir that does
+// not exist yet, so create the whole path instead of failing on a missing parent.
 const OUTPUT_DIR = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 
 mkdirSync(OUTPUT_DIR, { recursive: true });
