@@ -1,23 +1,23 @@
-// Entry for "The Funniest Thing Your Washing Machine Would Say" (make.fun,
-// program/v1). RULES.txt says the program writes one text to
-// /output/entry.txt; that is all this file does.
+// Entry for "The Funniest Thing Your Washing Machine Would Say"
+// (make.fun, program/v1). Per RULES.txt the program writes exactly one
+// text to /output/entry.txt — nothing else.
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
-// The line, R2 rework: the machine has washed the same hoodie 214 times and
-// now knows more about its owner's ex than the owner does.
-const LINE =
-  "I have washed the same hoodie 214 times. At this point I know more about your ex than you do.";
+// R2 directed fix: the drum — not a generic "I" — is the one that knows
+// the ex, through his cologne washed out of the same hoodie 214 times.
+const ENTRY =
+  "I have washed the same hoodie 214 times. My drum knows your ex's cologne better than you do.";
 
-function main(): void {
-  // The grader points MAKEFUN_OUTPUT_DIR at its own output folder and
-  // mounts it at /output; fall back to /output when run by hand.
-  const dir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+function writeEntry(): void {
+  // The grader sets MAKEFUN_OUTPUT_DIR to its own folder and mounts it
+  // at /output; running by hand falls back to /output.
+  const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 
-  // The output folder may be fresh and nested, so build every missing
+  // The folder can be brand-new and nested, so create every missing
   // parent instead of failing on the first one.
-  mkdirSync(dir, { recursive: true });
-  writeFileSync(join(dir, "entry.txt"), LINE, "utf8");
+  mkdirSync(outDir, { recursive: true });
+  writeFileSync(join(outDir, "entry.txt"), ENTRY, "utf8");
 }
 
-main();
+writeEntry();
